@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Curriculum Vitae — Nelvim John M. Anoc</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8e6e1;
+      font-family: 'DM Sans', sans-serif;
+      color: #1a1a1a;
+      padding: 3rem 1.5rem;
+      font-size: 14px;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+      padding: 60px 64px 72px;
+    }
+
+    /* ── HEADER ── */
+    .cv-header {
+      text-align: center;
+      padding-bottom: 28px;
+      border-bottom: 2px solid #1a1a1a;
+      margin-bottom: 32px;
+    }
+
+    .cv-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #1a1a1a;
+      line-height: 1.1;
+    }
+
+    .cv-title {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #777;
+    }
+
+    .cv-contact {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #555;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0 24px;
+    }
+
+    .cv-contact span { display: flex; align-items: center; gap: 5px; }
+    .cv-contact .dot { color: #bbb; }
+
+    /* ── SECTION ── */
+    .cv-section {
+      margin-bottom: 30px;
+    }
+
+    .cv-section:last-child { margin-bottom: 0; }
+
+    .cv-section-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+      padding-bottom: 5px;
+      margin-bottom: 16px;
+    }
+
+    /* ── ENTRY (education, experience, project) ── */
+    .cv-entry {
+      margin-bottom: 20px;
+    }
+
+    .cv-entry:last-child { margin-bottom: 0; }
+
+    .cv-entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 2px;
+    }
+
+    .cv-entry-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .cv-entry-date {
+      font-size: 0.78rem;
+      color: #888;
+      white-space: nowrap;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .cv-entry-sub {
+      font-size: 0.83rem;
+      color: #555;
+      margin-bottom: 2px;
+    }
+
+    .cv-entry-loc {
+      font-size: 0.78rem;
+      color: #999;
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    .cv-entry-body {
+      font-size: 0.84rem;
+      color: #444;
+      line-height: 1.75;
+      margin-bottom: 8px;
+    }
+
+    .cv-entry ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .cv-entry ul li {
+      font-size: 0.83rem;
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 3px;
+    }
+
+    /* ── SKILLS ── */
+    .cv-skills-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cv-skills-table tr td {
+      padding: 5px 0;
+      vertical-align: top;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.83rem;
+    }
+
+    .cv-skills-table tr:last-child td { border-bottom: none; }
+
+    .cv-skills-table td:first-child {
+      font-weight: 600;
+      color: #555;
+      width: 34%;
+      padding-right: 16px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-top: 7px;
+    }
+
+    .cv-skills-table td:last-child { color: #333; }
+
+    /* ── PERSONAL DETAILS ── */
+    .cv-details-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cv-details-table tr td {
+      padding: 5px 0;
+      font-size: 0.83rem;
+      border-bottom: 1px solid #f5f5f5;
+    }
+
+    .cv-details-table tr:last-child td { border-bottom: none; }
+
+    .cv-details-table td:first-child {
+      font-weight: 600;
+      color: #777;
+      width: 34%;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cv-details-table td:last-child { color: #1a1a1a; }
+    .cv-details-table .open { color: #166534; font-weight: 600; }
+
+    /* ── DIVIDER ── */
+    .cv-divider {
+      border: none;
+      border-top: 1px solid #e8e8e8;
+      margin: 6px 0 14px;
+    }
+
+    /* ── NOTE ── */
+    .cv-note {
+      background: #fafaf9;
+      border-left: 3px solid #1a1a1a;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #555;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    /* ── REFERENCES ── */
+    .cv-ref {
+      font-size: 0.83rem;
+      color: #777;
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page { box-shadow: none; padding: 40px 48px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="cv-header">
+    <div class="cv-name">Nelvim John M. Anoc</div>
+    <div class="cv-title">Web Developer &nbsp;·&nbsp; Full-Stack &nbsp;·&nbsp; AI-Assisted Development</div>
+    <div class="cv-contact">
+      <span>Butuan City, Agusan Del Norte, Philippines</span>
+      <span class="dot">·</span>
+      <span style="color:#166534; font-weight:600;">Open to Work</span>
+    </div>
+  </div>
+
+  <!-- PERSONAL DETAILS -->
+  <div class="cv-section">
+    <div class="cv-section-title">Personal Details</div>
+    <table class="cv-details-table">
+      <tr>
+        <td>Full Name</td>
+        <td>Nelvim John M. Anoc</td>
+      </tr>
+      <tr>
+        <td>Nationality</td>
+        <td>Filipino</td>
+      </tr>
+      <tr>
+        <td>Location</td>
+        <td>Butuan City, Agusan Del Norte, Philippines</td>
+      </tr>
+      <tr>
+        <td>Languages</td>
+        <td>Filipino (Native) &nbsp;·&nbsp; English (Proficient)</td>
+      </tr>
+      <tr>
+        <td>Employment Status</td>
+        <td class="open">Open to Work — Entry Level</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="cv-section">
+    <div class="cv-section-title">Profile</div>
+    <p class="cv-entry-body">
+      Web developer from Butuan City, Philippines. BSIT graduate from Father Saturnino Urios University, graduating May 2025. Builds and ships full-stack web applications using AI-assisted development — specifically Claude (Anthropic) and Cursor IDE. Has independently handled the complete development of all academic projects, including group-assigned work, covering frontend, backend, and database from start to finish. No formal work experience. Currently seeking an entry-level web development role.
+    </p>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="cv-section">
+    <div class="cv-section-title">Education</div>
+    <div class="cv-entry">
+      <div class="cv-entry-header">
+        <div class="cv-entry-title">Bachelor of Science in Information Technology</div>
+        <div class="cv-entry-date">2021 – May 30, 2025</div>
+      </div>
+      <div class="cv-entry-sub">Father Saturnino Urios University (FSUU)</div>
+      <div class="cv-entry-loc">Butuan City, Agusan Del Norte, Philippines</div>
+      <p class="cv-entry-body">
+        Completed a 4-year undergraduate program covering software development, web technologies, database management, systems analysis, and networking. Applied academic coursework through project-based work, developing real full-stack applications using modern tools throughout the program.
+      </p>
+      <ul>
+        <li>Developed multiple full-stack web applications as academic requirements</li>
+        <li>Applied Next.js, MongoDB, Supabase, and PostgreSQL across projects</li>
+        <li>Used AI-assisted development tools (Claude and Cursor IDE) throughout coursework</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="cv-section">
+    <div class="cv-section-title">Work Experience</div>
+    <div class="cv-entry">
+      <div class="cv-entry-header">
+        <div class="cv-entry-title">Full-Stack Developer — Academic Projects</div>
+        <div class="cv-entry-date">2021 – 2025</div>
+      </div>
+      <div class="cv-entry-sub">Father Saturnino Urios University</div>
+      <div class="cv-entry-loc">Butuan City, Philippines (Academic)</div>
+      <p class="cv-entry-body">
+        Independently designed, built, and delivered all academic web development projects throughout the 4-year program — including group-assigned ones. Used Claude (Anthropic) and Cursor IDE as the primary development workflow (Vibe Coding) to build complete applications from scratch.
+      </p>
+      <ul>
+        <li>Built full-stack web apps for academic requirements independently</li>
+        <li>Handled UI design, server-side logic, and database design on every project</li>
+        <li>Used Next.js, MongoDB, and Supabase across multiple projects</li>
+        <li>Used Claude (Anthropic) and Cursor IDE as primary development tools</li>
+        <li>Worked alone on all projects, including group-assigned ones</li>
+      </ul>
+      <div class="cv-note">
+        No formal employment experience. All experience listed above is from academic project work only.
+      </div>
+    </div>
+  </div>
+
+  <!-- ACADEMIC PROJECTS -->
+  <div class="cv-section">
+    <div class="cv-section-title">Academic Projects</div>
+
+    <div class="cv-entry">
+      <div class="cv-entry-header">
+        <div class="cv-entry-title">Enhancing Safety: Implementing Microcontroller-Based Air Quality Monitoring Systems for Gasoline Leak Detection in Restaurants</div>
+        <div class="cv-entry-date">2024 – 2025</div>
+      </div>
+      <div class="cv-entry-sub">Capstone / Final Year Project</div>
+      <div class="cv-entry-loc">Father Saturnino Urios University</div>
+      <p class="cv-entry-body">
+        Developed a safety system using microcontrollers to detect gasoline leaks in restaurants. The system features real-time air quality monitoring and automatic alerts to notify users of hazardous conditions.
+      </p>
+      <ul>
+        <li>Designed and implemented microcontroller-based hardware and software integration</li>
+        <li>Built real-time air quality monitoring with automatic alert functionality</li>
+        <li>Focused on practical safety application in restaurant environments</li>
+      </ul>
+    </div>
+
+    <hr class="cv-divider"/>
+
+    <div class="cv-entry">
+      <div class="cv-entry-header">
+        <div class="cv-entry-title">Group-Assigned Course Projects</div>
+        <div class="cv-entry-date">2021 – 2024</div>
+      </div>
+      <div class="cv-entry-sub">Multiple Full-Stack Web Applications</div>
+      <div class="cv-entry-loc">Father Saturnino Urios University</div>
+      <p class="cv-entry-body">
+        Took on the full development workload across multiple group-assigned projects in different subjects. Built the UI, server logic, and database layer independently on each one.
+      </p>
+      <ul>
+        <li>Technologies: JavaScript, HTML, CSS, MongoDB, Next.js, Claude, Cursor IDE</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TECHNICAL SKILLS -->
+  <div class="cv-section">
+    <div class="cv-section-title">Technical Skills</div>
+    <table class="cv-skills-table">
+      <tr>
+        <td>Frontend</td>
+        <td>JavaScript, HTML5, CSS3, Next.js</td>
+      </tr>
+      <tr>
+        <td>Backend</td>
+        <td>Supabase, MongoDB (NoSQL), REST APIs</td>
+      </tr>
+      <tr>
+        <td>Database</td>
+        <td>PostgreSQL (via Supabase), MongoDB</td>
+      </tr>
+      <tr>
+        <td>AI Dev Tools</td>
+        <td>Claude (Anthropic), Cursor IDE, Vibe Coding, AI-Assisted Development</td>
+      </tr>
+      <tr>
+        <td>General</td>
+        <td>Responsive Design, Database Design, Git, Version Control</td>
+      </tr>
+      <tr>
+        <td>Dev Approach</td>
+        <td>Vibe Coding — prompt, iterate, and ship using AI tools. No from-scratch traditional coding.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- LANGUAGES -->
+  <div class="cv-section">
+    <div class="cv-section-title">Languages</div>
+    <table class="cv-details-table">
+      <tr>
+        <td>Filipino</td>
+        <td>Native</td>
+      </tr>
+      <tr>
+        <td>English</td>
+        <td>Proficient — reading, writing, and communication</td>
+      </tr>
+    </table>
+  </div>
+
+
+
+</div>
+</body>
+</html>
